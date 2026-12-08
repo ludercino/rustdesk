@@ -3070,7 +3070,7 @@ jobs:
           name: rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}-sciter.deb
           path: rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}-sciter.deb
 
-    build-appimage:
+  build-appimage:
     if: false
     name: Build appimage ${{ matrix.job.target }}
     needs: [build-rustdesk-linux]
@@ -3125,7 +3125,7 @@ jobs:
           files: |
             ./appimage/rustdesk-${{ env.VERSION }}-*.AppImage
 
-    build-flatpak:
+  build-flatpak:
     if: false
     name: Build flatpak ${{ matrix.job.target }}${{ matrix.job.suffix }}
     needs:
