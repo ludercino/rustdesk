@@ -75,11 +75,6 @@ env:
   PUBLISH_UPDATE_METADATA: "${{ inputs.publish-update-metadata }}"
   SIGN_BASE_URL: "${{ secrets.SIGN_BASE_URL }}-2"
 
-# Builds that publish (upload-artifact: nightly and tags) neither restore nor save a cache: the
-# vcpkg binary, run-vcpkg, run-on-arch image and bridge caches are skipped there, and so is exporting
-# the cache token to the build steps. Other workflow runs can write those caches, so a published
-# binary must not be built from one. CI runs keep them. There is no rust-cache here: its ~2 GB
-# entries rarely hit within the repository's 10 GB cache limit and evicted everything else.
 jobs:
   validate-update-metadata-keys:
     runs-on: ubuntu-22.04
