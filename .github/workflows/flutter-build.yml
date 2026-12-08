@@ -190,18 +190,7 @@ jobs:
       platform: ${{ matrix.job.platform }}
       target_version: Windows10
 
-  build-for-windows-flutter:
-      - name: Configurar Servidor e Chave
-        shell: bash
-        run: |
-          python3 -c '
-          p = "libs/hbb_common/src/config.rs"
-          s = open(p).read()
-          import re
-          s = re.sub(r"RENDEZVOUS_SERVERS:\s*&\[&str\]\s*=\s*&\[[^\]]+\]", "RENDEZVOUS_SERVERS: &[&str] = &[\"177.153.62.13\"]", s)
-          s = re.sub(r"RS_PUB_KEY:\s*&str\s*=\s*\"[^\"]+\"", "RS_PUB_KEY: &str = \"md6DbB2Zlra55Bqsf4yPP24hy9L3BlgtC2QG57o7+fM=\"", s)
-          open(p, "w").write(s)
-          '          
+  build-for-windows-flutter:       
   
     name: ${{ matrix.job.target }}
     needs: [build-RustDeskTempTopMostWindow, generate-bridge]
@@ -1575,17 +1564,7 @@ jobs:
           files: rustdesk-${{ env.VERSION }}-unsigned.tar.gz
 
   build-rustdesk-android:
-      - name: Configurar Servidor e Chave
-        shell: bash
-        run: |
-          python3 -c '
-          p = "libs/hbb_common/src/config.rs"
-          s = open(p).read()
-          import re
-          s = re.sub(r"RENDEZVOUS_SERVERS:\s*&\[&str\]\s*=\s*&\[[^\]]+\]", "RENDEZVOUS_SERVERS: &[&str] = &[\"177.153.62.13\"]", s)
-          s = re.sub(r"RS_PUB_KEY:\s*&str\s*=\s*\"[^\"]+\"", "RS_PUB_KEY: &str = \"md6DbB2Zlra55Bqsf4yPP24hy9L3BlgtC2QG57o7+fM=\"", s)
-          open(p, "w").write(s)
-          '  
+
     needs: [generate-bridge]
     name: build rustdesk android apk ${{ matrix.job.target }}
     runs-on: ${{ matrix.job.os }}
@@ -2120,17 +2099,7 @@ jobs:
             signed-apk/rustdesk-${{ env.VERSION }}-universal${{ env.suffix }}.apk
 
   build-rustdesk-linux:
-      - name: Configurar Servidor e Chave
-        shell: bash
-        run: |
-          python3 -c '
-          p = "libs/hbb_common/src/config.rs"
-          s = open(p).read()
-          import re
-          s = re.sub(r"RENDEZVOUS_SERVERS:\s*&\[&str\]\s*=\s*&\[[^\]]+\]", "RENDEZVOUS_SERVERS: &[&str] = &[\"177.153.62.13\"]", s)
-          s = re.sub(r"RS_PUB_KEY:\s*&str\s*=\s*\"[^\"]+\"", "RS_PUB_KEY: &str = \"md6DbB2Zlra55Bqsf4yPP24hy9L3BlgtC2QG57o7+fM=\"", s)
-          open(p, "w").write(s)
-          '  
+  
     needs: [generate-bridge]
     name: build rustdesk linux ${{ matrix.job.target }}
     runs-on: ${{ matrix.job.on }}
