@@ -859,11 +859,11 @@ jobs:
           files: |
             ./SignOutput/rustdesk-*.exe
 
-build-rustdesk-ios:
-  if: false
-  name: build rustdesk ios ipa
-  runs-on: ${{ matrix.job.os }}
-  needs: [generate-bridge]
+  build-rustdesk-ios:
+    if: false
+    name: build rustdesk ios ipa
+    runs-on: ${{ matrix.job.os }}
+    needs: [generate-bridge]
     strategy:
       fail-fast: false
       matrix:
