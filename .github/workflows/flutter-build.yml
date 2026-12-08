@@ -3125,10 +3125,10 @@ jobs:
           files: |
             ./appimage/rustdesk-${{ env.VERSION }}-*.AppImage
 
-  build-flatpak:
+    build-flatpak:
     if: false
     name: Build flatpak ${{ matrix.job.target }}${{ matrix.job.suffix }}
-       needs:
+    needs:
       - build-rustdesk-linux
       - build-rustdesk-linux-sciter
     runs-on: ${{ matrix.job.on }}
@@ -3136,6 +3136,7 @@ jobs:
       fail-fast: false
       matrix:
         job:
+
 
           - {
               target: x86_64-unknown-linux-gnu,
