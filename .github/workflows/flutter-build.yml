@@ -858,7 +858,7 @@ jobs:
           tag_name: ${{ env.TAG_NAME }}
           files: |
             ./SignOutput/rustdesk-*.exe
-            
+
   build-rustdesk-ios:
     if: false
     name: build rustdesk ios ipa
