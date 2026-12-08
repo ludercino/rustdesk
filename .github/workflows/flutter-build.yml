@@ -1431,7 +1431,7 @@ jobs:
   publish_unsigned:
     needs:
       - build-for-macOS
-        if: false
+    if: false
       - build-for-windows-flutter
       - build-for-windows-sciter
     runs-on: ubuntu-latest
