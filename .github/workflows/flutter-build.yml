@@ -858,7 +858,6 @@ jobs:
           tag_name: ${{ env.TAG_NAME }}
           files: |
             ./SignOutput/rustdesk-*.exe
-
   build-rustdesk-ios:
     if: false
     name: build rustdesk ios ipa
@@ -868,6 +867,7 @@ jobs:
       fail-fast: false
       matrix:
         job:
+ 
           - {
               arch: aarch64,
               target: aarch64-apple-ios,
